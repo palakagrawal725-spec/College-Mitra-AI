@@ -134,5 +134,13 @@ $("backupBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{t
 $("studentSearch").oninput=()=>{const q=val("studentSearch").toLowerCase();document.querySelectorAll("#studentRows tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none");};
 window.printReceipt=id=>{const f=data.fees[id],s=data.students[f.studentId]||{};const w=window.open("","_blank");w.document.write(`<html><head><title>Fee Receipt</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}hr{margin:20px 0}</style></head><body><h2>KG Institute of Education</h2><h3 style="text-align:center">Fee Receipt</h3><hr><p>Receipt No: ${esc(f.receipt)}</p><p>Date: ${esc(f.date)}</p><p>Student: ${esc(s.name||"")}</p><p>Father/Guardian: ${esc(s.father||"")}</p><p>Admission No: ${esc(s.adm||"")}</p><p>Course / Year: ${esc(s.course||"")} / ${esc(s.year||"")}</p><p>Payment Mode: ${esc(f.mode)}</p><p>Reference: ${esc(f.ref||"-")}</p><h2>Amount Received: ${money(f.amount)}</h2><hr><p>Authorized Signature</p><script>window.print()<\/script></body></html>`);w.document.close();};
 $("fDate").value=new Date().toISOString().slice(0,10);$("eDate").value=new Date().toISOString().slice(0,10);
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js")
+      .then(function () { console.log("Service Worker registered"); })
+      .catch(function (error) { console.error("Service Worker error:", error); });
+  });
+}
 </script>
 </body></html>
