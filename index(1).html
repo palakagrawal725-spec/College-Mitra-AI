@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b73">
+<title>College Mitra AI | KG Institute of Education</title>
+<style>
+:root{--blue:#173b73;--light:#eef3fb;--ink:#17243a;--muted:#66758b;--line:#dce4ef;--green:#16845b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:var(--ink)}
+header{background:var(--blue);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header small{opacity:.85}.wrap{max-width:1200px;margin:auto;padding:16px}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.login{max-width:420px;margin:8vh auto}.login h2{margin-top:0}
+input,select,textarea,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;background:white;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
+button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:600}button.secondary{background:#e8eef8;color:var(--blue)}button.danger{background:#a93226}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{font-size:25px;font-weight:700;margin-top:7px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}nav button{width:auto;padding:9px 13px}nav button.active{background:#0e2448}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{background:#f0f4fa}
+.tablewrap{overflow:auto}.notice{background:#fff8e6;border:1px solid #f1d48a;padding:12px;border-radius:9px;margin:12px 0;font-size:13px}
+.ok{color:var(--green)}.err{color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto}
+@media(max-width:600px){header h1{font-size:17px}.wrap{padding:10px}.panel{padding:12px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><h1>College Mitra AI</h1><small>KG Institute of Education</small></div><div id="userArea" class="hidden"><span id="who"></span> <button class="secondary" style="width:auto;margin-left:8px" id="logout">Logout</button></div></header>
+<div class="wrap">
+<section id="loginBox" class="panel login">
+<h2>College Login</h2><p class="muted">Admin या अधिकृत Staff अपने कॉलेज अकाउंट से लॉगिन करें।</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn" style="margin-top:14px">Login</button><p id="loginMsg" class="muted"></p>
+</section>
+<section id="app" class="hidden">
+<div class="notice">यह प्रारंभिक क्लाउड संस्करण है। छात्र और वित्तीय रिकॉर्ड केवल लॉगिन किए हुए अधिकृत उपयोगकर्ताओं के लिए हैं। नियमित बैकअप रखें।</div>
+<nav id="tabs">
+<button data-tab="dashboard" class="active">Dashboard</button><button data-tab="students">Students</button><button data-tab="fees">Fees</button><button data-tab="expenses">Expenses</button><button data-tab="accounts">Bank Accounts</button><button data-tab="reports">Reports</button><button data-tab="staff" id="staffTab" class="hidden">Staff Access</button>
+</nav>
+<div id="dashboard" class="tab">
+<div class="grid">
+<div class="card">कुल विद्यार्थी<div class="metric" id="mStudents">0</div></div>
+<div class="card">कुल फीस प्राप्त<div class="metric" id="mFees">₹0</div></div>
+<div class="card">कुल खर्च<div class="metric" id="mExpenses">₹0</div></div>
+<div class="card">कुल बकाया<div class="metric" id="mDue">₹0</div></div>
+<div class="card">कैश बैलेंस<div class="metric" id="mCash">₹0</div></div>
+<div class="card">बैंक बैलेंस<div class="metric" id="mBank">₹0</div></div>
+</div></div>
+<div id="students" class="tab hidden">
+<div class="panel"><h3>नया विद्यार्थी जोड़ें</h3><div class="grid">
+<div><label>विद्यार्थी का नाम</label><input id="sName"></div><div><label>पिता / अभिभावक</label><input id="sFather"></div>
+<div><label>मोबाइल</label><input id="sMobile" inputmode="numeric"></div><div><label>Admission Number</label><input id="sAdm"></div>
+<div><label>Course</label><select id="sCourse"><option>BA</option><option>BSc</option><option>BCom</option><option>D.El.Ed</option><option>B.Ed</option></select></div>
+<div><label>वर्तमान वर्ष / सेमेस्टर</label><input id="sYear" placeholder="जैसे प्रथम वर्ष"></div><div><label>इस वर्ष की कुल फीस (₹)</label><input id="sFee" type="number" min="0"></div>
+</div><button id="addStudent" style="margin-top:12px">विद्यार्थी सेव करें</button></div>
+<div class="panel"><h3>विद्यार्थी सूची</h3><input id="studentSearch" placeholder="नाम / Admission / मोबाइल से खोजें"><div class="tablewrap"><table><thead><tr><th>नाम</th><th>Admission</th><th>Course / Year</th><th>वार्षिक फीस</th><th>जमा</th><th>बकाया</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+</div>
+<div id="fees" class="tab hidden">
+<div class="panel"><h3>फीस जमा करें</h3><div class="grid">
+<div><label>विद्यार्थी</label><select id="fStudent"></select></div><div><label>राशि (₹)</label><input id="fAmount" type="number" min="1"></div>
+<div><label>भुगतान माध्यम</label><select id="fMode"><option>Cash</option><option>Bank/Online</option></select></div><div><label>बैंक खाता</label><select id="fAccount"></select></div>
+<div><label>तारीख</label><input id="fDate" type="date"></div><div><label>UTR / Reference</label><input id="fRef"></div>
+</div><button id="addFee" style="margin-top:12px">फीस जमा करें और रसीद बनाएं</button><p id="feeMsg" class="muted"></p></div>
+<div class="panel"><h3>फीस भुगतान इतिहास</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>रसीद</th><th>विद्यार्थी</th><th>माध्यम</th><th>राशि</th><th>कार्य</th></tr></thead><tbody id="feeRows"></tbody></table></div></div>
+</div>
+<div id="expenses" class="tab hidden">
+<div class="panel"><h3>कॉलेज खर्च दर्ज करें</h3><div class="grid"><div><label>खर्च का विवरण</label><input id="eDesc"></div><div><label>Category</label><input id="eCat" placeholder="जैसे बिजली, वेतन"></div><div><label>राशि (₹)</label><input id="eAmount" type="number" min="1"></div><div><label>भुगतान माध्यम</label><select id="eMode"><option>Cash</option><option>Bank/Online</option></select></div><div><label>बैंक खाता</label><select id="eAccount"></select></div><div><label>तारीख</label><input id="eDate" type="date"></div><div><label>Voucher / Ref</label><input id="eRef"></div></div><button id="addExpense" style="margin-top:12px">खर्च सेव करें</button></div>
+<div class="panel"><h3>खर्च रिकॉर्ड</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>विवरण</th><th>माध्यम</th><th>राशि</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</div>
+<div id="accounts" class="tab hidden">
+<div class="panel"><h3>बैंक खाता जोड़ें</h3><div class="row"><div><label>बैंक / खाता नाम</label><input id="aName"></div><div><label>Opening Balance (₹)</label><input id="aBalance" type="number" min="0"></div><div><button id="addAccount">खाता जोड़ें</button></div></div></div>
+<div class="panel"><h3>बैंक खातों का बैलेंस</h3><div class="tablewrap"><table><thead><tr><th>खाता</th><th>Opening Balance</th><th>वर्तमान बैलेंस</th></tr></thead><tbody id="accountRows"></tbody></table></div></div>
+</div>
+<div id="reports" class="tab hidden"><div class="panel"><h3>वित्तीय रिपोर्ट</h3><div id="reportText"></div><button id="backupBtn" class="secondary" style="margin-top:12px">JSON Backup डाउनलोड करें</button></div></div>
+<div id="staff" class="tab hidden"><div class="panel"><h3>Staff Access (Admin only)</h3><p class="muted">पहले Firebase Authentication → Users में Staff का Email/Password अकाउंट बनाएँ। फिर उसका UID यहाँ जोड़ें।</p><label>Staff UID</label><input id="staffUid" placeholder="Firebase Authentication का User UID"><button id="addStaff" style="margin-top:10px">Staff को अनुमति दें</button><div id="staffList"></div></div></div>
+</section>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyAEDciePA_TAF9DFF3MIQfJxYhXc5GmZLM",authDomain:"kg-institute-of-education.firebaseapp.com",databaseURL:"https://kg-institute-of-education-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kg-institute-of-education",storageBucket:"kg-institute-of-education.firebasestorage.app",messagingSenderId:"536274939567",appId:"1:536274939567:web:7abeca0045159b89de6e5a"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const ADMIN_UID="cPKM513a96MoHyCS5aemDTw88xI2", ADMIN_EMAIL="saurabhrgss1995@gmail.com";
+let isAdmin=false, data={students:{},fees:{},expenses:{},accounts:{},staffAccess:{}};
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), money=n=>"₹"+(Number(n||0)).toLocaleString("en-IN");
+function msg(id,t,cls="muted"){ $(id).className=cls;$(id).textContent=t; }
+function showTab(name){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(name).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));}
+document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("loginBtn").onclick=async()=>{msg("loginMsg","लॉगिन हो रहा है…");try{await auth.signInWithEmailAndPassword(val("email"),$("password").value);}catch(e){msg("loginMsg",e.message,"err");}};
+$("logout").onclick=()=>auth.signOut();
+auth.onAuthStateChanged(async user=>{
+ if(!user){$("app").classList.add("hidden");$("loginBox").classList.remove("hidden");$("userArea").classList.add("hidden");return;}
+ isAdmin=user.uid===ADMIN_UID && user.email.toLowerCase()===ADMIN_EMAIL;
+ $("loginBox").classList.add("hidden");$("app").classList.remove("hidden");$("userArea").classList.remove("hidden");$("who").textContent=user.email+(isAdmin?" (Admin)":" (Staff)");
+ $("staffTab").classList.toggle("hidden",!isAdmin);
+ try{await loadData();}catch(e){alert("डेटाबेस अनुमति/Rules में समस्या: "+e.message);auth.signOut();}
+});
+async function loadData(){
+ const snap=await db.ref("companyData").once("value");data=snap.val()||{students:{},fees:{},expenses:{},accounts:{},staffAccess:{}};
+ ["students","fees","expenses","accounts","staffAccess"].forEach(k=>data[k]=data[k]||{});
+ render();
+}
+async function save(){await db.ref("companyData").set(data);render();}
+function list(o){return Object.entries(o||{}).map(([id,v])=>({id,...v}));}
+function studentPaid(id){return list(data.fees).filter(f=>f.studentId===id).reduce((s,f)=>s+Number(f.amount||0),0);}
+function studentDue(s){return Math.max(0,Number(s.fee||0)-studentPaid(s.id));}
+function bankBalance(id){const a=data.accounts[id]||{};let total=Number(a.opening||0);list(data.fees).filter(f=>f.mode==="Bank/Online"&&f.accountId===id).forEach(f=>total+=Number(f.amount));list(data.expenses).filter(e=>e.mode==="Bank/Online"&&e.accountId===id).forEach(e=>total-=Number(e.amount));return total;}
+function render(){
+ const students=list(data.students),fees=list(data.fees),expenses=list(data.expenses),accounts=list(data.accounts);
+ const totalFees=fees.reduce((s,x)=>s+Number(x.amount||0),0),totalExp=expenses.reduce((s,x)=>s+Number(x.amount||0),0);
+ const cashIn=fees.filter(x=>x.mode==="Cash").reduce((s,x)=>s+Number(x.amount),0),cashOut=expenses.filter(x=>x.mode==="Cash").reduce((s,x)=>s+Number(x.amount),0);
+ $("mStudents").textContent=students.length;$("mFees").textContent=money(totalFees);$("mExpenses").textContent=money(totalExp);$("mDue").textContent=money(students.reduce((s,x)=>s+studentDue(x),0));$("mCash").textContent=money(cashIn-cashOut);$("mBank").textContent=money(accounts.reduce((s,a)=>s+bankBalance(a.id),0));
+ $("studentRows").innerHTML=students.map(s=>`<tr><td>${esc(s.name)}<br><small>${esc(s.father||"")} · ${esc(s.mobile||"")}</small></td><td>${esc(s.adm||"")}</td><td>${esc(s.course)} / ${esc(s.year)}</td><td>${money(s.fee)}</td><td>${money(studentPaid(s.id))}</td><td>${money(studentDue(s))}</td></tr>`).join("");
+ $("fStudent").innerHTML=students.map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.adm||s.course)})</option>`).join("");
+ const accountOpts=accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");$("fAccount").innerHTML=accountOpts;$("eAccount").innerHTML=accountOpts;
+ $("feeRows").innerHTML=fees.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(f=>{let s=data.students[f.studentId]||{};return `<tr><td>${esc(f.date)}</td><td>${esc(f.receipt)}</td><td>${esc(s.name||"Deleted student")}</td><td>${esc(f.mode)}</td><td>${money(f.amount)}</td><td><button class="secondary" onclick="printReceipt('${f.id}')">Print</button></td></tr>`}).join("");
+ $("expenseRows").innerHTML=expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)} (${esc(e.cat||"")})</td><td>${esc(e.mode)}</td><td>${money(e.amount)}</td></tr>`).join("");
+ $("accountRows").innerHTML=accounts.map(a=>`<tr><td>${esc(a.name)}</td><td>${money(a.opening)}</td><td>${money(bankBalance(a.id))}</td></tr>`).join("");
+ $("reportText").innerHTML=`<p>कुल विद्यार्थी: <b>${students.length}</b></p><p>कुल फीस प्राप्त: <b>${money(totalFees)}</b> | Cash: <b>${money(cashIn)}</b> | Bank/Online: <b>${money(totalFees-cashIn)}</b></p><p>कुल खर्च: <b>${money(totalExp)}</b> | शुद्ध प्राप्ति (फीस - खर्च): <b>${money(totalFees-totalExp)}</b></p><p>कुल बकाया: <b>${money(students.reduce((s,x)=>s+studentDue(x),0))}</b></p>`;
+ $("staffList").innerHTML=isAdmin?`<p>अनुमति प्राप्त Staff UID: ${list(data.staffAccess).map(x=>esc(x.id)).join(", ")||"अभी कोई नहीं"}</p>`:"";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("addStudent").onclick=async()=>{if(!val("sName")||!val("sAdm")||!val("sFee"))return alert("नाम, Admission Number और फीस भरें।");const id=db.ref("companyData/students").push().key;data.students[id]={name:val("sName"),father:val("sFather"),mobile:val("sMobile"),adm:val("sAdm"),course:val("sCourse"),year:val("sYear"),fee:Number(val("sFee")),createdAt:new Date().toISOString()};await save();["sName","sFather","sMobile","sAdm","sYear","sFee"].forEach(x=>$(x).value="");};
+$("addFee").onclick=async()=>{const studentId=val("fStudent"),amount=Number(val("fAmount")),mode=val("fMode");if(!studentId||amount<=0)return alert("विद्यार्थी और सही राशि चुनें।");if(mode==="Bank/Online"&&!val("fAccount"))return alert("बैंक खाता चुनें।");const id=db.ref("companyData/fees").push().key;data.fees[id]={studentId,amount,mode,accountId:mode==="Bank/Online"?val("fAccount"):"",date:val("fDate")||new Date().toISOString().slice(0,10),ref:val("fRef"),receipt:"KG-"+Date.now()};await save();$("fAmount").value="";$("fRef").value="";msg("feeMsg","फीस रिकॉर्ड सेव हो गया। रसीद सूची से Print करें।","ok");};
+$("addExpense").onclick=async()=>{const amount=Number(val("eAmount")),mode=val("eMode");if(!val("eDesc")||amount<=0)return alert("विवरण और सही राशि भरें।");if(mode==="Bank/Online"&&!val("eAccount"))return alert("बैंक खाता चुनें।");const id=db.ref("companyData/expenses").push().key;data.expenses[id]={desc:val("eDesc"),cat:val("eCat"),amount,mode,accountId:mode==="Bank/Online"?val("eAccount"):"",date:val("eDate")||new Date().toISOString().slice(0,10),ref:val("eRef")};await save();["eDesc","eCat","eAmount","eRef"].forEach(x=>$(x).value="");};
+$("addAccount").onclick=async()=>{if(!val("aName"))return alert("खाते का नाम भरें।");const id=db.ref("companyData/accounts").push().key;data.accounts[id]={name:val("aName"),opening:Number(val("aBalance")||0)};await save();$("aName").value="";$("aBalance").value="";};
+$("addStaff").onclick=async()=>{if(!isAdmin)return;if(!val("staffUid"))return alert("Staff UID भरें।");data.staffAccess[val("staffUid")]=true;await save();$("staffUid").value="";alert("Staff UID सूची में जोड़ दिया गया। Security Rules भी अपडेट करना जरूरी है।");};
+$("backupBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KG-Institute-College-Mitra-Backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("studentSearch").oninput=()=>{const q=val("studentSearch").toLowerCase();document.querySelectorAll("#studentRows tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none");};
+window.printReceipt=id=>{const f=data.fees[id],s=data.students[f.studentId]||{};const w=window.open("","_blank");w.document.write(`<html><head><title>Fee Receipt</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}hr{margin:20px 0}</style></head><body><h2>KG Institute of Education</h2><h3 style="text-align:center">Fee Receipt</h3><hr><p>Receipt No: ${esc(f.receipt)}</p><p>Date: ${esc(f.date)}</p><p>Student: ${esc(s.name||"")}</p><p>Father/Guardian: ${esc(s.father||"")}</p><p>Admission No: ${esc(s.adm||"")}</p><p>Course / Year: ${esc(s.course||"")} / ${esc(s.year||"")}</p><p>Payment Mode: ${esc(f.mode)}</p><p>Reference: ${esc(f.ref||"-")}</p><h2>Amount Received: ${money(f.amount)}</h2><hr><p>Authorized Signature</p><script>window.print()<\/script></body></html>`);w.document.close();};
+$("fDate").value=new Date().toISOString().slice(0,10);$("eDate").value=new Date().toISOString().slice(0,10);
+</script>
+</body></html>
