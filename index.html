@@ -3,138 +3,1286 @@
 <head>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#173b73">
- 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b73">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>College Mitra AI | KG Institute of Education</title>
 <style>
-:root{--blue:#173b73;--light:#eef3fb;--ink:#17243a;--muted:#66758b;--line:#dce4ef;--green:#16845b;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:var(--ink)}
+:root{--blue:#173b73;--light:#eef3fb;--ink:#17243a;--muted:#66758b;--line:#dce4ef;--green:#16845b;--red:#b42318;--amber:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:var(--ink)}
 header{background:var(--blue);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font-size:20px;margin:0}header small{opacity:.85}.wrap{max-width:1200px;margin:auto;padding:16px}
+header h1{font-size:20px;margin:0}
+header small{opacity:.85}
+.wrap{max-width:1240px;margin:auto;padding:16px}
 .panel,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-.login{max-width:420px;margin:8vh auto}.login h2{margin-top:0}
+.login{max-width:420px;margin:8vh auto}
+.login h2{margin-top:0}
 input,select,textarea,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;background:white;color:var(--ink)}
+input:disabled,select:disabled,button:disabled{opacity:.6;cursor:not-allowed;background:#f1f5f9}
 label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
-button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:600}button.secondary{background:#e8eef8;color:var(--blue)}button.danger{background:#a93226}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{font-size:25px;font-weight:700;margin-top:7px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}nav button{width:auto;padding:9px 13px}nav button.active{background:#0e2448}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{background:#f0f4fa}
-.tablewrap{overflow:auto}.notice{background:#fff8e6;border:1px solid #f1d48a;padding:12px;border-radius:9px;margin:12px 0;font-size:13px}
-.ok{color:var(--green)}.err{color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto}
-@media(max-width:600px){header h1{font-size:17px}.wrap{padding:10px}.panel{padding:12px}table{font-size:12px}}
+button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:600}
+button.secondary{background:#e8eef8;color:var(--blue)}
+button.danger{background:#a93226;color:white}
+button.warn{background:#b45309;color:white}
+button.success{background:#16845b;color:white}
+button.sm{padding:6px 10px;font-size:12px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{font-size:24px;font-weight:700;margin-top:7px}
+.submetric{font-size:12px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+nav button{width:auto;padding:9px 13px}
+nav button.active{background:#0e2448}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input{flex:1;min-width:200px}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap}
+.filter-group button{width:auto;padding:8px 12px;font-size:13px}
+.filter-group button.active{background:#0e2448;color:white}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}
+th{background:#f0f4fa;white-space:nowrap}
+.tablewrap{overflow:auto}
+.notice{background:#fff8e6;border:1px solid #f1d48a;padding:12px;border-radius:9px;margin:12px 0;font-size:13px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge-active{background:#e7f6ef;color:var(--green)}
+.badge-archived{background:#fef3c7;color:var(--amber)}
+.badge-revoked{background:#fdecea;color:var(--red)}
+.ok{color:var(--green)}
+.err{color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{width:auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal{background:white;border-radius:12px;padding:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 45px rgba(0,0,0,.2)}
+.modal h3{margin:0 0 8px}
+.modal-footer{display:flex;gap:10px;margin-top:16px;justify-content:flex-end}
+.modal-footer button{width:auto;min-width:110px}
+@media(max-width:600px){
+  header h1{font-size:17px}
+  .wrap{padding:10px}
+  .panel{padding:12px}
+  table{font-size:12px}
+  th,td{padding:7px 6px}
+}
 </style>
 </head>
 <body>
-<header><div><h1>College Mitra AI</h1><small>KG Institute of Education</small></div><div id="userArea" class="hidden"><span id="who"></span> <button class="secondary" style="width:auto;margin-left:8px" id="logout">Logout</button></div></header>
+<header>
+  <div>
+    <h1>College Mitra AI</h1>
+    <small>KG Institute of Education</small>
+  </div>
+  <div id="userArea" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <span id="who"></span>
+    <button class="secondary" style="width:auto" id="logout">Logout</button>
+  </div>
+</header>
+
 <div class="wrap">
-<section id="loginBox" class="panel login">
-<h2>College Login</h2><p class="muted">Admin या अधिकृत Staff अपने कॉलेज अकाउंट से लॉगिन करें।</p>
-<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<button id="loginBtn" style="margin-top:14px">Login</button><p id="loginMsg" class="muted"></p>
-</section>
-<section id="app" class="hidden">
-<div class="notice">यह प्रारंभिक क्लाउड संस्करण है। छात्र और वित्तीय रिकॉर्ड केवल लॉगिन किए हुए अधिकृत उपयोगकर्ताओं के लिए हैं। नियमित बैकअप रखें।</div>
-<nav id="tabs">
-<button data-tab="dashboard" class="active">Dashboard</button><button data-tab="students">Students</button><button data-tab="fees">Fees</button><button data-tab="expenses">Expenses</button><button data-tab="accounts">Bank Accounts</button><button data-tab="reports">Reports</button><button data-tab="staff" id="staffTab" class="hidden">Staff Access</button>
-</nav>
-<div id="dashboard" class="tab">
-<div class="grid">
-<div class="card">कुल विद्यार्थी<div class="metric" id="mStudents">0</div></div>
-<div class="card">कुल फीस प्राप्त<div class="metric" id="mFees">₹0</div></div>
-<div class="card">कुल खर्च<div class="metric" id="mExpenses">₹0</div></div>
-<div class="card">कुल बकाया<div class="metric" id="mDue">₹0</div></div>
-<div class="card">कैश बैलेंस<div class="metric" id="mCash">₹0</div></div>
-<div class="card">बैंक बैलेंस<div class="metric" id="mBank">₹0</div></div>
-</div></div>
-<div id="students" class="tab hidden">
-<div class="panel"><h3>नया विद्यार्थी जोड़ें</h3><div class="grid">
-<div><label>विद्यार्थी का नाम</label><input id="sName"></div><div><label>पिता / अभिभावक</label><input id="sFather"></div>
-<div><label>मोबाइल</label><input id="sMobile" inputmode="numeric"></div><div><label>Admission Number</label><input id="sAdm"></div>
-<div><label>Course</label><select id="sCourse"><option>BA</option><option>BSc</option><option>BCom</option><option>D.El.Ed</option><option>B.Ed</option></select></div>
-<div><label>वर्तमान वर्ष / सेमेस्टर</label><input id="sYear" placeholder="जैसे प्रथम वर्ष"></div><div><label>इस वर्ष की कुल फीस (₹)</label><input id="sFee" type="number" min="0"></div>
-</div><button id="addStudent" style="margin-top:12px">विद्यार्थी सेव करें</button></div>
-<div class="panel"><h3>विद्यार्थी सूची</h3><input id="studentSearch" placeholder="नाम / Admission / मोबाइल से खोजें"><div class="tablewrap"><table><thead><tr><th>नाम</th><th>Admission</th><th>Course / Year</th><th>वार्षिक फीस</th><th>जमा</th><th>बकाया</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+  <section id="loginBox" class="panel login">
+    <h2>College Login</h2>
+    <p class="muted">Admin या अधिकृत Staff अपने कॉलेज अकाउंट से लॉगिन करें।</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" placeholder="name@example.com">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn" style="margin-top:14px">Login</button>
+    <p id="loginMsg" class="muted"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="notice" id="roleNotice"></div>
+    <nav id="tabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="students">Students</button>
+      <button data-tab="fees">Fees</button>
+      <button data-tab="expenses">Expenses</button>
+      <button data-tab="accounts">Bank Accounts</button>
+      <button data-tab="reports">Reports</button>
+      <button data-tab="staff" id="staffTab" class="hidden">Staff Access</button>
+    </nav>
+
+    <div id="dashboard" class="tab">
+      <div class="grid">
+        <div class="card">सक्रिय विद्यार्थी<div class="metric" id="mStudents">0</div><div class="submetric" id="mStudentsSub">Archived: 0</div></div>
+        <div class="card">कुल फीस प्राप्त<div class="metric" id="mFees">₹0</div><div class="submetric">Archived सहित सभी रसीदें</div></div>
+        <div class="card">कुल खर्च<div class="metric" id="mExpenses">₹0</div></div>
+        <div class="card">कुल बकाया (सक्रिय)<div class="metric" id="mDue">₹0</div><div class="submetric" id="mDueSub"></div></div>
+        <div class="card">कैश बैलेंस<div class="metric" id="mCash">₹0</div></div>
+        <div class="card">बैंक बैलेंस<div class="metric" id="mBank">₹0</div></div>
+      </div>
+      <div class="panel">
+        <p class="muted" id="syncStatus" style="margin:0">डेटा सिंक हो रहा है…</p>
+      </div>
+    </div>
+
+    <div id="students" class="tab hidden">
+      <div class="panel">
+        <h3>नया विद्यार्थी जोड़ें</h3>
+        <p class="muted" id="studentFormHint" style="margin-top:0"></p>
+        <div class="grid">
+          <div><label for="sName">विद्यार्थी का नाम *</label><input id="sName"></div>
+          <div><label for="sFather">पिता / अभिभावक</label><input id="sFather"></div>
+          <div><label for="sMobile">मोबाइल</label><input id="sMobile" inputmode="numeric"></div>
+          <div><label for="sAdm">Admission Number *</label><input id="sAdm"></div>
+          <div><label for="sCourse">Course *</label><select id="sCourse"><option>BA</option><option>BSc</option><option>BCom</option><option>D.El.Ed</option><option>B.Ed</option></select></div>
+          <div><label for="sYear">वर्तमान वर्ष / सेमेस्टर</label><input id="sYear" placeholder="जैसे प्रथम वर्ष"></div>
+          <div><label for="sFee">इस वर्ष की कुल फीस (₹) *</label><input id="sFee" type="number" min="0" step="1"></div>
+        </div>
+        <button id="addStudent" style="margin-top:12px">विद्यार्थी सेव करें</button>
+        <p id="studentMsg" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <h3>विद्यार्थी सूची</h3>
+        <div class="toolbar">
+          <input id="studentSearch" placeholder="नाम / Admission / मोबाइल से खोजें">
+          <div class="filter-group" id="studentFilters">
+            <button type="button" class="secondary active" data-filter="active">सक्रिय (<span id="cntActive">0</span>)</button>
+            <button type="button" class="secondary" data-filter="archived">Archived (<span id="cntArchived">0</span>)</button>
+            <button type="button" class="secondary" data-filter="all">सभी (<span id="cntAll">0</span>)</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>नाम</th>
+                <th>Admission</th>
+                <th>Course / Year</th>
+                <th>वार्षिक फीस</th>
+                <th>जमा</th>
+                <th>बकाया</th>
+                <th>स्थिति</th>
+                <th class="admin-col hidden">कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="fees" class="tab hidden">
+      <div class="panel">
+        <h3>फीस जमा करें</h3>
+        <p class="muted" style="margin-top:0">केवल सक्रिय विद्यार्थियों की नई फीस दर्ज की जा सकती है। Archived विद्यार्थियों की पुरानी रसीदें नीचे इतिहास में सुरक्षित रहती हैं।</p>
+        <div class="grid">
+          <div><label for="fStudent">विद्यार्थी *</label><select id="fStudent"></select></div>
+          <div><label for="fAmount">राशि (₹) *</label><input id="fAmount" type="number" min="1" step="1"></div>
+          <div><label for="fMode">भुगतान माध्यम</label><select id="fMode"><option value="Cash">Cash</option><option value="Bank/Online">Bank/Online</option></select></div>
+          <div><label for="fAccount">बैंक खाता</label><select id="fAccount"></select></div>
+          <div><label for="fDate">तारीख *</label><input id="fDate" type="date"></div>
+          <div><label for="fRef">UTR / Reference</label><input id="fRef"></div>
+        </div>
+        <button id="addFee" style="margin-top:12px">फीस जमा करें और रसीद बनाएं</button>
+        <p id="feeMsg" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <h3>फीस भुगतान इतिहास</h3>
+        <div class="toolbar">
+          <input id="feeSearch" placeholder="रसीद नं. / विद्यार्थी / Admission / तारीख / Ref से खोजें">
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>तारीख</th>
+                <th>रसीद</th>
+                <th>विद्यार्थी</th>
+                <th>माध्यम</th>
+                <th>राशि</th>
+                <th>कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="feeRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="expenses" class="tab hidden">
+      <div class="panel">
+        <h3>कॉलेज खर्च दर्ज करें</h3>
+        <div class="grid">
+          <div><label for="eDesc">खर्च का विवरण *</label><input id="eDesc"></div>
+          <div><label for="eCat">Category</label><input id="eCat" placeholder="जैसे बिजली, वेतन"></div>
+          <div><label for="eAmount">राशि (₹) *</label><input id="eAmount" type="number" min="1" step="1"></div>
+          <div><label for="eMode">भुगतान माध्यम</label><select id="eMode"><option value="Cash">Cash</option><option value="Bank/Online">Bank/Online</option></select></div>
+          <div><label for="eAccount">बैंक खाता</label><select id="eAccount"></select></div>
+          <div><label for="eDate">तारीख *</label><input id="eDate" type="date"></div>
+          <div><label for="eRef">Voucher / Ref</label><input id="eRef"></div>
+        </div>
+        <button id="addExpense" style="margin-top:12px">खर्च सेव करें</button>
+        <p id="expenseMsg" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <h3>खर्च रिकॉर्ड</h3>
+        <div class="toolbar">
+          <input id="expenseSearch" placeholder="विवरण / Category / तारीख / Ref से खोजें">
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>तारीख</th>
+                <th>विवरण</th>
+                <th>माध्यम</th>
+                <th>राशि</th>
+                <th class="admin-col hidden">कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="expenseRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="accounts" class="tab hidden">
+      <div class="panel" id="accountAddPanel">
+        <h3>बैंक खाता जोड़ें</h3>
+        <div class="row">
+          <div><label for="aName">बैंक / खाता नाम *</label><input id="aName"></div>
+          <div><label for="aBalance">Opening Balance (₹)</label><input id="aBalance" type="number" min="0" step="1"></div>
+          <div><button id="addAccount">खाता जोड़ें</button></div>
+        </div>
+        <p id="accountMsg" class="muted"></p>
+      </div>
+      <div class="panel hidden" id="accountReadOnlyNotice">
+        <p class="muted" style="margin:0">बैंक खाते केवल Admin जोड़, बदल और हटा सकते हैं। आप यहाँ वर्तमान खाते और बैलेंस देख सकते हैं।</p>
+      </div>
+      <div class="panel">
+        <h3>बैंक खातों का बैलेंस</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>खाता</th>
+                <th>Opening Balance</th>
+                <th>वर्तमान बैलेंस</th>
+                <th class="admin-col hidden">कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="accountRows"></tbody>
+          </table>
+        </div>
+        <p id="orphanAccountNote" class="muted hidden"></p>
+      </div>
+    </div>
+
+    <div id="reports" class="tab hidden">
+      <div class="panel">
+        <h3>वित्तीय रिपोर्ट</h3>
+        <div id="reportText"></div>
+        <button id="backupBtn" class="secondary" style="margin-top:12px">JSON Backup डाउनलोड करें</button>
+        <p id="backupNote" class="muted"></p>
+      </div>
+    </div>
+
+    <div id="staff" class="tab hidden">
+      <div class="panel">
+        <h3>Staff Access (Admin only)</h3>
+        <p class="muted">पहले Firebase Authentication → Users में Staff का Email/Password अकाउंट बनाएँ। फिर उसका User UID नीचे जोड़ें। अनुमति वापस लेने पर Firebase Security Rules तुरंत उनका एक्सेस बंद कर देते हैं।</p>
+        <div class="grid">
+          <div><label for="staffUid">Staff UID *</label><input id="staffUid" placeholder="Firebase Authentication का User UID"></div>
+          <div><label for="staffName">नाम (वैकल्पिक पहचान)</label><input id="staffName" placeholder="जैसे अकाउंटेंट / क्लर्क नाम"></div>
+          <div><label for="staffEmailLabel">Email (वैकल्पिक पहचान)</label><input id="staffEmailLabel" type="email" placeholder="staff@example.com"></div>
+        </div>
+        <button id="addStaff" style="margin-top:12px">Staff को अनुमति दें</button>
+        <p id="staffMsg" class="muted"></p>
+      </div>
+      <div class="panel">
+        <h3>अधिकृत / पूर्व Staff सूची</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>UID</th>
+                <th>नाम / Email</th>
+                <th>स्थिति</th>
+                <th>कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="staffList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
-<div id="fees" class="tab hidden">
-<div class="panel"><h3>फीस जमा करें</h3><div class="grid">
-<div><label>विद्यार्थी</label><select id="fStudent"></select></div><div><label>राशि (₹)</label><input id="fAmount" type="number" min="1"></div>
-<div><label>भुगतान माध्यम</label><select id="fMode"><option>Cash</option><option>Bank/Online</option></select></div><div><label>बैंक खाता</label><select id="fAccount"></select></div>
-<div><label>तारीख</label><input id="fDate" type="date"></div><div><label>UTR / Reference</label><input id="fRef"></div>
-</div><button id="addFee" style="margin-top:12px">फीस जमा करें और रसीद बनाएं</button><p id="feeMsg" class="muted"></p></div>
-<div class="panel"><h3>फीस भुगतान इतिहास</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>रसीद</th><th>विद्यार्थी</th><th>माध्यम</th><th>राशि</th><th>कार्य</th></tr></thead><tbody id="feeRows"></tbody></table></div></div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">Edit</h3>
+    <div id="modalBody"></div>
+    <p id="modalMsg" class="muted"></p>
+    <div class="modal-footer">
+      <button type="button" class="secondary" id="modalCancel">रद्द करें</button>
+      <button type="button" id="modalSave">सेव करें</button>
+    </div>
+  </div>
 </div>
-<div id="expenses" class="tab hidden">
-<div class="panel"><h3>कॉलेज खर्च दर्ज करें</h3><div class="grid"><div><label>खर्च का विवरण</label><input id="eDesc"></div><div><label>Category</label><input id="eCat" placeholder="जैसे बिजली, वेतन"></div><div><label>राशि (₹)</label><input id="eAmount" type="number" min="1"></div><div><label>भुगतान माध्यम</label><select id="eMode"><option>Cash</option><option>Bank/Online</option></select></div><div><label>बैंक खाता</label><select id="eAccount"></select></div><div><label>तारीख</label><input id="eDate" type="date"></div><div><label>Voucher / Ref</label><input id="eRef"></div></div><button id="addExpense" style="margin-top:12px">खर्च सेव करें</button></div>
-<div class="panel"><h3>खर्च रिकॉर्ड</h3><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>विवरण</th><th>माध्यम</th><th>राशि</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
-</div>
-<div id="accounts" class="tab hidden">
-<div class="panel"><h3>बैंक खाता जोड़ें</h3><div class="row"><div><label>बैंक / खाता नाम</label><input id="aName"></div><div><label>Opening Balance (₹)</label><input id="aBalance" type="number" min="0"></div><div><button id="addAccount">खाता जोड़ें</button></div></div></div>
-<div class="panel"><h3>बैंक खातों का बैलेंस</h3><div class="tablewrap"><table><thead><tr><th>खाता</th><th>Opening Balance</th><th>वर्तमान बैलेंस</th></tr></thead><tbody id="accountRows"></tbody></table></div></div>
-</div>
-<div id="reports" class="tab hidden"><div class="panel"><h3>वित्तीय रिपोर्ट</h3><div id="reportText"></div><button id="backupBtn" class="secondary" style="margin-top:12px">JSON Backup डाउनलोड करें</button></div></div>
-<div id="staff" class="tab hidden"><div class="panel"><h3>Staff Access (Admin only)</h3><p class="muted">पहले Firebase Authentication → Users में Staff का Email/Password अकाउंट बनाएँ। फिर उसका UID यहाँ जोड़ें।</p><label>Staff UID</label><input id="staffUid" placeholder="Firebase Authentication का User UID"><button id="addStaff" style="margin-top:10px">Staff को अनुमति दें</button><div id="staffList"></div></div></div>
-</section>
-</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyAEDciePA_TAF9DFF3MIQfJxYhXc5GmZLM",authDomain:"kg-institute-of-education.firebaseapp.com",databaseURL:"https://kg-institute-of-education-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kg-institute-of-education",storageBucket:"kg-institute-of-education.firebasestorage.app",messagingSenderId:"536274939567",appId:"1:536274939567:web:7abeca0045159b89de6e5a"};
+const firebaseConfig = {
+  apiKey: "AIzaSyAEDciePA_TAF9DFF3MIQfJxYhXc5GmZLM",
+  authDomain: "kg-institute-of-education.firebaseapp.com",
+  databaseURL: "https://kg-institute-of-education-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kg-institute-of-education",
+  storageBucket: "kg-institute-of-education.firebasestorage.app",
+  messagingSenderId: "536274939567",
+  appId: "1:536274939567:web:7abeca0045159b89de6e5a"
+};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.database();
-const ADMIN_UID="cPKM513a96MoHyCS5aemDTw88xI2", ADMIN_EMAIL="saurabhrgss1995@gmail.com";
-let isAdmin=false, data={students:{},fees:{},expenses:{},accounts:{},staffAccess:{}};
-const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), money=n=>"₹"+(Number(n||0)).toLocaleString("en-IN");
-function msg(id,t,cls="muted"){ $(id).className=cls;$(id).textContent=t; }
-function showTab(name){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(name).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));}
-document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-$("loginBtn").onclick=async()=>{msg("loginMsg","लॉगिन हो रहा है…");try{await auth.signInWithEmailAndPassword(val("email"),$("password").value);}catch(e){msg("loginMsg",e.message,"err");}};
-$("logout").onclick=()=>auth.signOut();
-auth.onAuthStateChanged(async user=>{
- if(!user){$("app").classList.add("hidden");$("loginBox").classList.remove("hidden");$("userArea").classList.add("hidden");return;}
- isAdmin=user.uid===ADMIN_UID && user.email.toLowerCase()===ADMIN_EMAIL;
- $("loginBox").classList.add("hidden");$("app").classList.remove("hidden");$("userArea").classList.remove("hidden");$("who").textContent=user.email+(isAdmin?" (Admin)":" (Staff)");
- $("staffTab").classList.toggle("hidden",!isAdmin);
- try{await loadData();}catch(e){alert("डेटाबेस अनुमति/Rules में समस्या: "+e.message);auth.signOut();}
+const auth = firebase.auth(), db = firebase.database();
+
+const ADMIN_UID = "cPKM513a96MoHyCS5aemDTw88xI2";
+const ADMIN_EMAIL = "saurabhrgss1995@gmail.com";
+
+let currentUser = null;
+let isAdmin = false;
+let studentFilter = "active";
+let authSessionId = 0;
+let activeListeners = [];
+let modalSaveHandler = null;
+let data = emptyData();
+
+function emptyData() {
+  return { students: {}, fees: {}, expenses: {}, accounts: {}, staffAccess: {}, staffProfiles: {} };
+}
+
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+const todayStr = () => {
+  const d = new Date();
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+};
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isArchived = s => Boolean(s && s.archived === true);
+const isValidDate = d => /^(19|20)[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/.test(String(d || ""));
+const isValidKey = k => typeof k === "string" && k.length > 0 && k.length <= 128 && !/[.#$\[\]/]/.test(k);
+const formatErr = e => {
+  if (!e) return "अज्ञात त्रुटि।";
+  const code = String(e.code || "").toLowerCase();
+  if (code.includes("permission-denied") || code.includes("permission_denied")) {
+    return "अनुमति अस्वीकृत (Permission Denied): यह कार्य केवल अधिकृत भूमिका (Admin) के लिए है।";
+  }
+  return e.message || String(e);
+};
+
+function msg(id, t, cls = "muted") {
+  const el = $(id);
+  if (!el) return;
+  el.className = cls;
+  el.textContent = t;
+}
+
+function list(o) {
+  return Object.entries(o || {}).map(([id, v]) => (typeof v === "object" && v !== null ? { id, ...v } : { id, value: v }));
+}
+
+function studentPaid(id) {
+  return list(data.fees).filter(f => f.studentId === id).reduce((s, f) => s + Number(f.amount || 0), 0);
+}
+
+function studentDue(s) {
+  return Math.max(0, Number(s.fee || 0) - studentPaid(s.id));
+}
+
+function bankBalance(id) {
+  const a = data.accounts[id] || {};
+  let total = Number(a.opening || 0);
+  list(data.fees).filter(f => f.mode === "Bank/Online" && f.accountId === id).forEach(f => total += Number(f.amount || 0));
+  list(data.expenses).filter(e => e.mode === "Bank/Online" && e.accountId === id).forEach(e => total -= Number(e.amount || 0));
+  return total;
+}
+
+function accountLabel(mode, accountId) {
+  if (mode !== "Bank/Online") return "Cash";
+  const a = data.accounts[accountId];
+  return a ? `Bank/Online (${a.name})` : "Bank/Online (हटाया गया खाता)";
+}
+
+function makeReceiptNo() {
+  return "KG-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+}
+
+function showTab(name) {
+  if (name === "staff" && !isAdmin) name = "dashboard";
+  document.querySelectorAll(".tab").forEach(x => x.classList.add("hidden"));
+  $(name).classList.remove("hidden");
+  document.querySelectorAll("nav button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+}
+
+document.querySelectorAll("nav button[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+function toggleModeAccount(modeId, accountId) {
+  const isBank = $(modeId).value === "Bank/Online";
+  $(accountId).disabled = !isBank;
+}
+
+$("fMode").onchange = () => toggleModeAccount("fMode", "fAccount");
+$("eMode").onchange = () => toggleModeAccount("eMode", "eAccount");
+
+function detachListeners() {
+  activeListeners.forEach(({ ref, event, cb }) => {
+    try { ref.off(event, cb); } catch (_) {}
+  });
+  activeListeners = [];
+}
+
+function resetLocalState() {
+  detachListeners();
+  data = emptyData();
+  currentUser = null;
+  isAdmin = false;
+  closeModal();
+  $("app").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  $("userArea").classList.add("hidden");
+}
+
+function applyRoleUI() {
+  $("staffTab").classList.toggle("hidden", !isAdmin);
+  document.querySelectorAll(".admin-col").forEach(el => el.classList.toggle("hidden", !isAdmin));
+  $("accountAddPanel").classList.toggle("hidden", !isAdmin);
+  $("accountReadOnlyNotice").classList.toggle("hidden", isAdmin);
+  $("roleNotice").textContent = isAdmin
+    ? "आप Admin के रूप में लॉगिन हैं। सभी अधिकार Firebase Realtime Database Security Rules द्वारा सुरक्षित हैं। नियमित बैकअप रखें।"
+    : "आप Staff के रूप में लॉगिन हैं। आप नया विद्यार्थी (पहली बार वार्षिक फीस सहित), नई फीस रसीद और नया खर्च जोड़ सकते हैं। पुराने रिकॉर्ड, वार्षिक फीस बदलाव, बैंक खाते और Staff Access केवल Admin बदल सकते हैं।";
+  $("studentFormHint").textContent = isAdmin
+    ? "Admin विद्यार्थी रिकॉर्ड जोड़ने के बाद Edit, Archive और Restore कर सकते हैं।"
+    : "नया विद्यार्थी जोड़ते समय वार्षिक फीस सावधानी से भरें — सेव होने के बाद केवल Admin उसे बदल सकते हैं।";
+  $("backupNote").textContent = isAdmin
+    ? "यह फ़ाइल आपके पूरे companyData (students, fees, expenses, accounts, staffAccess, staffProfiles) का JSON बैकअप है।"
+    : "Staff बैकअप में केवल students, fees, expenses और accounts शामिल होते हैं।";
+}
+
+function attachLiveNode(path, key, sessionId) {
+  const ref = db.ref(path);
+  const cb = snap => {
+    if (sessionId !== authSessionId) return;
+    data[key] = snap.val() || {};
+    render();
+  };
+  const errCb = err => {
+    if (sessionId !== authSessionId) return;
+    console.error("Sync error:", path, err);
+    msg("syncStatus", "सिंक समस्या: " + formatErr(err), "err");
+  };
+  ref.on("value", cb, errCb);
+  activeListeners.push({ ref, event: "value", cb });
+}
+
+function attachSelfAccessWatcher(uid, sessionId) {
+  const ref = db.ref("companyData/staffAccess/" + uid);
+  const cb = snap => {
+    if (sessionId !== authSessionId) return;
+    if (snap.val() !== true) {
+      alert("Admin ने आपकी Staff अनुमति वापस ले ली है।");
+      auth.signOut();
+    }
+  };
+  const errCb = () => {
+    if (sessionId !== authSessionId) return;
+    alert("अनुमति समाप्त हो गई है। कृपया फिर से लॉगिन करें।");
+    auth.signOut();
+  };
+  ref.on("value", cb, errCb);
+  activeListeners.push({ ref, event: "value", cb });
+}
+
+async function initSession(user) {
+  const sessionId = ++authSessionId;
+  detachListeners();
+  data = emptyData();
+  currentUser = user;
+  const emailLower = String(user.email || "").toLowerCase();
+  isAdmin = user.uid === ADMIN_UID && emailLower === ADMIN_EMAIL;
+
+  msg("loginMsg", "अनुमति जाँची जा रही है…");
+
+  try {
+    if (!isAdmin) {
+      const accessSnap = await db.ref("companyData/staffAccess/" + user.uid).once("value");
+      if (sessionId !== authSessionId) return;
+      if (accessSnap.val() !== true) {
+        msg("loginMsg", "इस अकाउंट को College Mitra AI का अधिकार प्राप्त नहीं है। Admin से संपर्क करें।", "err");
+        await auth.signOut();
+        return;
+      }
+    }
+
+    const baseNodes = [
+      ["companyData/students", "students"],
+      ["companyData/fees", "fees"],
+      ["companyData/expenses", "expenses"],
+      ["companyData/accounts", "accounts"]
+    ];
+    if (isAdmin) {
+      baseNodes.push(["companyData/staffAccess", "staffAccess"]);
+      baseNodes.push(["companyData/staffProfiles", "staffProfiles"]);
+    }
+
+    const snaps = await Promise.all(baseNodes.map(([path]) => db.ref(path).once("value")));
+    if (sessionId !== authSessionId) return;
+    baseNodes.forEach(([, key], idx) => {
+      data[key] = snaps[idx].val() || {};
+    });
+
+    applyRoleUI();
+    $("loginBox").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("userArea").classList.remove("hidden");
+    $("who").textContent = `${user.email || user.uid} (${isAdmin ? "Admin" : "Staff"})`;
+    msg("loginMsg", "");
+    msg("syncStatus", "Live Sync सक्रिय है — बदलाव सभी अधिकृत उपकरणों पर स्वतः अपडेट होते हैं।", "ok");
+    showTab("dashboard");
+    render();
+
+    baseNodes.forEach(([path, key]) => attachLiveNode(path, key, sessionId));
+    if (!isAdmin) attachSelfAccessWatcher(user.uid, sessionId);
+  } catch (e) {
+    if (sessionId !== authSessionId) return;
+    msg("loginMsg", "डेटाबेस अनुमति/Rules में समस्या: " + formatErr(e), "err");
+    await auth.signOut();
+  }
+}
+
+$("loginBtn").onclick = async () => {
+  const email = val("email"), pass = $("password").value;
+  if (!email || !pass) return msg("loginMsg", "Email और Password दोनों भरें।", "err");
+  $("loginBtn").disabled = true;
+  msg("loginMsg", "लॉगिन हो रहा है…");
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+  } catch (e) {
+    msg("loginMsg", formatErr(e), "err");
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+};
+
+$("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("loginBtn").click();
 });
-async function loadData(){
- const snap=await db.ref("companyData").once("value");data=snap.val()||{students:{},fees:{},expenses:{},accounts:{},staffAccess:{}};
- ["students","fees","expenses","accounts","staffAccess"].forEach(k=>data[k]=data[k]||{});
- render();
+
+$("logout").onclick = () => auth.signOut();
+
+auth.onAuthStateChanged(user => {
+  if (!user) {
+    ++authSessionId;
+    resetLocalState();
+    return;
+  }
+  initSession(user);
+});
+
+function render() {
+  const students = list(data.students);
+  const activeStudents = students.filter(s => !isArchived(s));
+  const archivedStudents = students.filter(s => isArchived(s));
+  const fees = list(data.fees);
+  const expenses = list(data.expenses);
+  const accounts = list(data.accounts);
+
+  const totalFees = fees.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const totalExp = expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const cashIn = fees.filter(x => x.mode === "Cash").reduce((s, x) => s + Number(x.amount || 0), 0);
+  const bankIn = fees.filter(x => x.mode === "Bank/Online").reduce((s, x) => s + Number(x.amount || 0), 0);
+  const cashOut = expenses.filter(x => x.mode === "Cash").reduce((s, x) => s + Number(x.amount || 0), 0);
+  const bankOut = expenses.filter(x => x.mode === "Bank/Online").reduce((s, x) => s + Number(x.amount || 0), 0);
+  const activeDue = activeStudents.reduce((s, x) => s + studentDue(x), 0);
+  const archivedDue = archivedStudents.reduce((s, x) => s + studentDue(x), 0);
+  const totalBankBal = accounts.reduce((s, a) => s + bankBalance(a.id), 0);
+
+  $("mStudents").textContent = activeStudents.length;
+  $("mStudentsSub").textContent = `Archived: ${archivedStudents.length} | कुल: ${students.length}`;
+  $("mFees").textContent = money(totalFees);
+  $("mExpenses").textContent = money(totalExp);
+  $("mDue").textContent = money(activeDue);
+  $("mDueSub").textContent = archivedDue > 0 ? `Archived बकाया: ${money(archivedDue)}` : "";
+  $("mCash").textContent = money(cashIn - cashOut);
+  $("mBank").textContent = money(totalBankBal);
+
+  $("cntActive").textContent = activeStudents.length;
+  $("cntArchived").textContent = archivedStudents.length;
+  $("cntAll").textContent = students.length;
+
+  renderStudents(students);
+  renderSelectOptions(activeStudents, accounts);
+  renderFees(fees);
+  renderExpenses(expenses);
+  renderAccounts(accounts, fees, expenses);
+
+  const orphanBankFees = fees.filter(f => f.mode === "Bank/Online" && !data.accounts[f.accountId]).length;
+  const orphanBankExp = expenses.filter(e => e.mode === "Bank/Online" && !data.accounts[e.accountId]).length;
+  const orphanNote = $("orphanAccountNote");
+  if (orphanBankFees > 0 || orphanBankExp > 0) {
+    orphanNote.classList.remove("hidden");
+    orphanNote.textContent = `नोट: हटाए गए बैंक खातों से जुड़ी ${orphanBankFees} फीस रसीदें और ${orphanBankExp} खर्च रिकॉर्ड सुरक्षित हैं। वे कुल फीस/खर्च में शामिल हैं।`;
+  } else {
+    orphanNote.classList.add("hidden");
+  }
+
+  $("reportText").innerHTML = `
+    <p>सक्रिय विद्यार्थी: <b>${activeStudents.length}</b> | Archived विद्यार्थी: <b>${archivedStudents.length}</b></p>
+    <p>कुल फीस प्राप्त: <b>${money(totalFees)}</b> | Cash: <b>${money(cashIn)}</b> | Bank/Online: <b>${money(bankIn)}</b></p>
+    <p>कुल खर्च: <b>${money(totalExp)}</b> | Cash: <b>${money(cashOut)}</b> | Bank/Online: <b>${money(bankOut)}</b></p>
+    <p>शुद्ध प्राप्ति (फीस - खर्च): <b>${money(totalFees - totalExp)}</b></p>
+    <p>कुल बकाया (सक्रिय विद्यार्थी): <b>${money(activeDue)}</b>${archivedDue > 0 ? ` | Archived बकाया: <b>${money(archivedDue)}</b>` : ""}</p>
+    <p>कैश बैलेंस: <b>${money(cashIn - cashOut)}</b> | सक्रिय बैंक खातों का बैलेंस: <b>${money(totalBankBal)}</b></p>
+  `;
+
+  if (isAdmin) renderStaff();
 }
-async function save(){await db.ref("companyData").set(data);render();}
-function list(o){return Object.entries(o||{}).map(([id,v])=>({id,...v}));}
-function studentPaid(id){return list(data.fees).filter(f=>f.studentId===id).reduce((s,f)=>s+Number(f.amount||0),0);}
-function studentDue(s){return Math.max(0,Number(s.fee||0)-studentPaid(s.id));}
-function bankBalance(id){const a=data.accounts[id]||{};let total=Number(a.opening||0);list(data.fees).filter(f=>f.mode==="Bank/Online"&&f.accountId===id).forEach(f=>total+=Number(f.amount));list(data.expenses).filter(e=>e.mode==="Bank/Online"&&e.accountId===id).forEach(e=>total-=Number(e.amount));return total;}
-function render(){
- const students=list(data.students),fees=list(data.fees),expenses=list(data.expenses),accounts=list(data.accounts);
- const totalFees=fees.reduce((s,x)=>s+Number(x.amount||0),0),totalExp=expenses.reduce((s,x)=>s+Number(x.amount||0),0);
- const cashIn=fees.filter(x=>x.mode==="Cash").reduce((s,x)=>s+Number(x.amount),0),cashOut=expenses.filter(x=>x.mode==="Cash").reduce((s,x)=>s+Number(x.amount),0);
- $("mStudents").textContent=students.length;$("mFees").textContent=money(totalFees);$("mExpenses").textContent=money(totalExp);$("mDue").textContent=money(students.reduce((s,x)=>s+studentDue(x),0));$("mCash").textContent=money(cashIn-cashOut);$("mBank").textContent=money(accounts.reduce((s,a)=>s+bankBalance(a.id),0));
- $("studentRows").innerHTML=students.map(s=>`<tr><td>${esc(s.name)}<br><small>${esc(s.father||"")} · ${esc(s.mobile||"")}</small></td><td>${esc(s.adm||"")}</td><td>${esc(s.course)} / ${esc(s.year)}</td><td>${money(s.fee)}</td><td>${money(studentPaid(s.id))}</td><td>${money(studentDue(s))}</td></tr>`).join("");
- $("fStudent").innerHTML=students.map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.adm||s.course)})</option>`).join("");
- const accountOpts=accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");$("fAccount").innerHTML=accountOpts;$("eAccount").innerHTML=accountOpts;
- $("feeRows").innerHTML=fees.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(f=>{let s=data.students[f.studentId]||{};return `<tr><td>${esc(f.date)}</td><td>${esc(f.receipt)}</td><td>${esc(s.name||"Deleted student")}</td><td>${esc(f.mode)}</td><td>${money(f.amount)}</td><td><button class="secondary" onclick="printReceipt('${f.id}')">Print</button></td></tr>`}).join("");
- $("expenseRows").innerHTML=expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)} (${esc(e.cat||"")})</td><td>${esc(e.mode)}</td><td>${money(e.amount)}</td></tr>`).join("");
- $("accountRows").innerHTML=accounts.map(a=>`<tr><td>${esc(a.name)}</td><td>${money(a.opening)}</td><td>${money(bankBalance(a.id))}</td></tr>`).join("");
- $("reportText").innerHTML=`<p>कुल विद्यार्थी: <b>${students.length}</b></p><p>कुल फीस प्राप्त: <b>${money(totalFees)}</b> | Cash: <b>${money(cashIn)}</b> | Bank/Online: <b>${money(totalFees-cashIn)}</b></p><p>कुल खर्च: <b>${money(totalExp)}</b> | शुद्ध प्राप्ति (फीस - खर्च): <b>${money(totalFees-totalExp)}</b></p><p>कुल बकाया: <b>${money(students.reduce((s,x)=>s+studentDue(x),0))}</b></p>`;
- $("staffList").innerHTML=isAdmin?`<p>अनुमति प्राप्त Staff UID: ${list(data.staffAccess).map(x=>esc(x.id)).join(", ")||"अभी कोई नहीं"}</p>`:"";
+
+function renderSelectOptions(activeStudents, accounts) {
+  const prevStudent = $("fStudent").value;
+  $("fStudent").innerHTML = activeStudents.length
+    ? activeStudents
+        .slice()
+        .sort((a, b) => (a.name || "").localeCompare(b.name || ""))
+        .map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.adm || s.course)} | बकाया: ${esc(money(studentDue(s)))})</option>`)
+        .join("")
+    : `<option value="">कोई सक्रिय विद्यार्थी नहीं</option>`;
+  if (prevStudent && data.students[prevStudent] && !isArchived(data.students[prevStudent])) {
+    $("fStudent").value = prevStudent;
+  }
+
+  const prevFAcc = $("fAccount").value, prevEAcc = $("eAccount").value;
+  const accountOpts = accounts.length
+    ? accounts.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")
+    : `<option value="">कोई बैंक खाता नहीं</option>`;
+  $("fAccount").innerHTML = accountOpts;
+  $("eAccount").innerHTML = accountOpts;
+  if (prevFAcc && data.accounts[prevFAcc]) $("fAccount").value = prevFAcc;
+  if (prevEAcc && data.accounts[prevEAcc]) $("eAccount").value = prevEAcc;
+  toggleModeAccount("fMode", "fAccount");
+  toggleModeAccount("eMode", "eAccount");
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("addStudent").onclick=async()=>{if(!val("sName")||!val("sAdm")||!val("sFee"))return alert("नाम, Admission Number और फीस भरें।");const id=db.ref("companyData/students").push().key;data.students[id]={name:val("sName"),father:val("sFather"),mobile:val("sMobile"),adm:val("sAdm"),course:val("sCourse"),year:val("sYear"),fee:Number(val("sFee")),createdAt:new Date().toISOString()};await save();["sName","sFather","sMobile","sAdm","sYear","sFee"].forEach(x=>$(x).value="");};
-$("addFee").onclick=async()=>{const studentId=val("fStudent"),amount=Number(val("fAmount")),mode=val("fMode");if(!studentId||amount<=0)return alert("विद्यार्थी और सही राशि चुनें।");if(mode==="Bank/Online"&&!val("fAccount"))return alert("बैंक खाता चुनें।");const id=db.ref("companyData/fees").push().key;data.fees[id]={studentId,amount,mode,accountId:mode==="Bank/Online"?val("fAccount"):"",date:val("fDate")||new Date().toISOString().slice(0,10),ref:val("fRef"),receipt:"KG-"+Date.now()};await save();$("fAmount").value="";$("fRef").value="";msg("feeMsg","फीस रिकॉर्ड सेव हो गया। रसीद सूची से Print करें।","ok");};
-$("addExpense").onclick=async()=>{const amount=Number(val("eAmount")),mode=val("eMode");if(!val("eDesc")||amount<=0)return alert("विवरण और सही राशि भरें।");if(mode==="Bank/Online"&&!val("eAccount"))return alert("बैंक खाता चुनें।");const id=db.ref("companyData/expenses").push().key;data.expenses[id]={desc:val("eDesc"),cat:val("eCat"),amount,mode,accountId:mode==="Bank/Online"?val("eAccount"):"",date:val("eDate")||new Date().toISOString().slice(0,10),ref:val("eRef")};await save();["eDesc","eCat","eAmount","eRef"].forEach(x=>$(x).value="");};
-$("addAccount").onclick=async()=>{if(!val("aName"))return alert("खाते का नाम भरें।");const id=db.ref("companyData/accounts").push().key;data.accounts[id]={name:val("aName"),opening:Number(val("aBalance")||0)};await save();$("aName").value="";$("aBalance").value="";};
-$("addStaff").onclick=async()=>{if(!isAdmin)return;if(!val("staffUid"))return alert("Staff UID भरें।");data.staffAccess[val("staffUid")]=true;await save();$("staffUid").value="";alert("Staff UID सूची में जोड़ दिया गया। Security Rules भी अपडेट करना जरूरी है।");};
-$("backupBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KG-Institute-College-Mitra-Backup.json";a.click();URL.revokeObjectURL(a.href);};
-$("studentSearch").oninput=()=>{const q=val("studentSearch").toLowerCase();document.querySelectorAll("#studentRows tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"":"none");};
-window.printReceipt=id=>{const f=data.fees[id],s=data.students[f.studentId]||{};const w=window.open("","_blank");w.document.write(`<html><head><title>Fee Receipt</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}hr{margin:20px 0}</style></head><body><h2>KG Institute of Education</h2><h3 style="text-align:center">Fee Receipt</h3><hr><p>Receipt No: ${esc(f.receipt)}</p><p>Date: ${esc(f.date)}</p><p>Student: ${esc(s.name||"")}</p><p>Father/Guardian: ${esc(s.father||"")}</p><p>Admission No: ${esc(s.adm||"")}</p><p>Course / Year: ${esc(s.course||"")} / ${esc(s.year||"")}</p><p>Payment Mode: ${esc(f.mode)}</p><p>Reference: ${esc(f.ref||"-")}</p><h2>Amount Received: ${money(f.amount)}</h2><hr><p>Authorized Signature</p><script>window.print()<\/script></body></html>`);w.document.close();};
-$("fDate").value=new Date().toISOString().slice(0,10);$("eDate").value=new Date().toISOString().slice(0,10);
-</script><script>
+
+function renderStudents(students) {
+  const q = val("studentSearch").toLowerCase();
+  const filtered = students
+    .filter(s => {
+      if (studentFilter === "active") return !isArchived(s);
+      if (studentFilter === "archived") return isArchived(s);
+      return true;
+    })
+    .filter(s => {
+      if (!q) return true;
+      const hay = `${s.name || ""} ${s.father || ""} ${s.adm || ""} ${s.mobile || ""} ${s.course || ""} ${s.year || ""}`.toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+  if (!filtered.length) {
+    $("studentRows").innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" class="muted">कोई विद्यार्थी नहीं मिला।</td></tr>`;
+    return;
+  }
+
+  $("studentRows").innerHTML = filtered.map(s => {
+    const arch = isArchived(s);
+    const statusBadge = arch
+      ? `<span class="badge badge-archived">Archived</span>`
+      : `<span class="badge badge-active">सक्रिय</span>`;
+    const actionCell = isAdmin
+      ? `<td><div class="actions">
+          <button type="button" class="secondary sm" data-action="edit-student" data-id="${esc(s.id)}">Edit</button>
+          ${arch
+            ? `<button type="button" class="success sm" data-action="restore-student" data-id="${esc(s.id)}">Restore</button>`
+            : `<button type="button" class="warn sm" data-action="archive-student" data-id="${esc(s.id)}">Archive</button>`}
+         </div></td>`
+      : "";
+    return `<tr>
+      <td><b>${esc(s.name)}</b><br><small class="muted">${esc(s.father || "")}${s.father && s.mobile ? " · " : ""}${esc(s.mobile || "")}</small></td>
+      <td>${esc(s.adm || "")}</td>
+      <td>${esc(s.course || "")} / ${esc(s.year || "")}</td>
+      <td>${money(s.fee)}</td>
+      <td>${money(studentPaid(s.id))}</td>
+      <td>${money(studentDue(s))}</td>
+      <td>${statusBadge}</td>
+      ${actionCell}
+    </tr>`;
+  }).join("");
+}
+
+function renderFees(fees) {
+  const q = val("feeSearch").toLowerCase();
+  const sorted = fees
+    .slice()
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || "").localeCompare(a.createdAt || "") || (b.receipt || "").localeCompare(a.receipt || ""))
+    .filter(f => {
+      if (!q) return true;
+      const s = data.students[f.studentId] || {};
+      const hay = `${f.date || ""} ${f.receipt || ""} ${s.name || ""} ${s.adm || ""} ${f.ref || ""} ${f.mode || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+  if (!sorted.length) {
+    $("feeRows").innerHTML = `<tr><td colspan="6" class="muted">कोई फीस रिकॉर्ड नहीं मिला।</td></tr>`;
+    return;
+  }
+
+  $("feeRows").innerHTML = sorted.map(f => {
+    const s = data.students[f.studentId];
+    const studentText = s
+      ? `${esc(s.name)}${isArchived(s) ? ' <span class="badge badge-archived">Archived</span>' : ""}<br><small class="muted">${esc(s.adm || "")}</small>`
+      : `<span class="muted">पुराना/अज्ञात विद्यार्थी</span>`;
+    return `<tr>
+      <td>${esc(f.date)}</td>
+      <td>${esc(f.receipt)}${f.ref ? `<br><small class="muted">Ref: ${esc(f.ref)}</small>` : ""}</td>
+      <td>${studentText}</td>
+      <td>${esc(accountLabel(f.mode, f.accountId))}</td>
+      <td><b>${money(f.amount)}</b></td>
+      <td><div class="actions">
+        <button type="button" class="secondary sm" data-action="print-fee" data-id="${esc(f.id)}">Print</button>
+        ${isAdmin ? `<button type="button" class="secondary sm" data-action="edit-fee" data-id="${esc(f.id)}">Edit</button>
+        <button type="button" class="danger sm" data-action="delete-fee" data-id="${esc(f.id)}">Delete</button>` : ""}
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+
+function renderExpenses(expenses) {
+  const q = val("expenseSearch").toLowerCase();
+  const sorted = expenses
+    .slice()
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || "").localeCompare(a.createdAt || ""))
+    .filter(e => {
+      if (!q) return true;
+      const hay = `${e.date || ""} ${e.desc || ""} ${e.cat || ""} ${e.ref || ""} ${e.mode || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+  if (!sorted.length) {
+    $("expenseRows").innerHTML = `<tr><td colspan="${isAdmin ? 5 : 4}" class="muted">कोई खर्च रिकॉर्ड नहीं मिला।</td></tr>`;
+    return;
+  }
+
+  $("expenseRows").innerHTML = sorted.map(e => {
+    const actionCell = isAdmin
+      ? `<td><div class="actions">
+          <button type="button" class="secondary sm" data-action="edit-expense" data-id="${esc(e.id)}">Edit</button>
+          <button type="button" class="danger sm" data-action="delete-expense" data-id="${esc(e.id)}">Delete</button>
+         </div></td>`
+      : "";
+    return `<tr>
+      <td>${esc(e.date)}</td>
+      <td><b>${esc(e.desc)}</b>${e.cat ? ` <small class="muted">(${esc(e.cat)})</small>` : ""}${e.ref ? `<br><small class="muted">Ref: ${esc(e.ref)}</small>` : ""}</td>
+      <td>${esc(accountLabel(e.mode, e.accountId))}</td>
+      <td><b>${money(e.amount)}</b></td>
+      ${actionCell}
+    </tr>`;
+  }).join("");
+}
+
+function renderAccounts(accounts) {
+  if (!accounts.length) {
+    $("accountRows").innerHTML = `<tr><td colspan="${isAdmin ? 4 : 3}" class="muted">अभी कोई बैंक खाता नहीं जोड़ा गया है।</td></tr>`;
+    return;
+  }
+  $("accountRows").innerHTML = accounts.map(a => {
+    const actionCell = isAdmin
+      ? `<td><div class="actions">
+          <button type="button" class="secondary sm" data-action="edit-account" data-id="${esc(a.id)}">Edit</button>
+          <button type="button" class="danger sm" data-action="delete-account" data-id="${esc(a.id)}">Delete</button>
+         </div></td>`
+      : "";
+    return `<tr>
+      <td><b>${esc(a.name)}</b></td>
+      <td>${money(a.opening)}</td>
+      <td><b>${money(bankBalance(a.id))}</b></td>
+      ${actionCell}
+    </tr>`;
+  }).join("");
+}
+
+function renderStaff() {
+  const entries = Object.entries(data.staffAccess || {});
+  if (!entries.length) {
+    $("staffList").innerHTML = `<tr><td colspan="4" class="muted">अभी कोई Staff UID नहीं जोड़ा गया है।</td></tr>`;
+    return;
+  }
+  $("staffList").innerHTML = entries.map(([uid, allowed]) => {
+    const prof = (data.staffProfiles || {})[uid] || {};
+    const active = allowed === true;
+    const label = [prof.name, prof.email].filter(Boolean).map(esc).join(" · ") || "—";
+    return `<tr>
+      <td><code>${esc(uid)}</code></td>
+      <td>${label}</td>
+      <td>${active ? `<span class="badge badge-active">सक्रिय</span>` : `<span class="badge badge-revoked">अनुमति वापस ली गई</span>`}</td>
+      <td><div class="actions">
+        ${active
+          ? `<button type="button" class="warn sm" data-action="revoke-staff" data-id="${esc(uid)}">अनुमति वापस लें</button>`
+          : `<button type="button" class="success sm" data-action="grant-staff" data-id="${esc(uid)}">पुनः अनुमति दें</button>`}
+        <button type="button" class="danger sm" data-action="delete-staff" data-id="${esc(uid)}">सूची से हटाएँ</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+
+$("addStudent").onclick = async () => {
+  const name = val("sName"), father = val("sFather"), mobile = val("sMobile"), adm = val("sAdm");
+  const course = val("sCourse"), year = val("sYear"), feeRaw = val("sFee"), fee = Number(feeRaw);
+  if (!name || !adm || feeRaw === "" || !Number.isFinite(fee) || fee < 0) {
+    return msg("studentMsg", "नाम, Admission Number और सही वार्षिक फीस (0 या अधिक) भरें।", "err");
+  }
+  const dup = list(data.students).find(s => String(s.adm || "").toLowerCase() === adm.toLowerCase());
+  if (dup && !confirm(`Admission Number "${adm}" पहले से (${dup.name}) के लिए दर्ज है। क्या फिर भी नया रिकॉर्ड जोड़ना चाहते हैं?`)) return;
+
+  $("addStudent").disabled = true;
+  msg("studentMsg", "विद्यार्थी सेव हो रहा है…");
+  try {
+    const id = db.ref("companyData/students").push().key;
+    await db.ref("companyData/students/" + id).set({
+      name, father, mobile, adm, course, year, fee,
+      archived: false,
+      createdAt: new Date().toISOString(),
+      createdBy: currentUser.uid
+    });
+    ["sName", "sFather", "sMobile", "sAdm", "sYear", "sFee"].forEach(x => $(x).value = "");
+    msg("studentMsg", "विद्यार्थी सफलतापूर्वक सेव हो गया।", "ok");
+  } catch (e) {
+    msg("studentMsg", formatErr(e), "err");
+  } finally {
+    $("addStudent").disabled = false;
+  }
+};
+
+$("addFee").onclick = async () => {
+  const studentId = val("fStudent"), amount = Number(val("fAmount")), mode = val("fMode");
+  const accountId = mode === "Bank/Online" ? val("fAccount") : "";
+  const date = val("fDate") || todayStr(), ref = val("fRef");
+
+  if (!studentId || !data.students[studentId]) return msg("feeMsg", "सक्रिय विद्यार्थी चुनें।", "err");
+  if (isArchived(data.students[studentId])) return msg("feeMsg", "Archived विद्यार्थी की नई फीस जमा नहीं हो सकती। पहले Admin से Restore कराएँ।", "err");
+  if (!Number.isFinite(amount) || amount <= 0) return msg("feeMsg", "सही राशि (1 या अधिक) भरें।", "err");
+  if (mode === "Bank/Online" && (!accountId || !data.accounts[accountId])) return msg("feeMsg", "सही बैंक खाता चुनें।", "err");
+  if (!isValidDate(date)) return msg("feeMsg", "सही तारीख (YYYY-MM-DD) चुनें।", "err");
+
+  $("addFee").disabled = true;
+  msg("feeMsg", "फीस सेव हो रही है…");
+  try {
+    const id = db.ref("companyData/fees").push().key;
+    const receipt = makeReceiptNo();
+    await db.ref("companyData/fees/" + id).set({
+      studentId, amount, mode, accountId, date, ref, receipt,
+      createdAt: new Date().toISOString(),
+      createdBy: currentUser.uid
+    });
+    $("fAmount").value = "";
+    $("fRef").value = "";
+    msg("feeMsg", `फीस रिकॉर्ड सेव हो गया (रसीद: ${receipt})। सूची से Print करें।`, "ok");
+  } catch (e) {
+    msg("feeMsg", formatErr(e), "err");
+  } finally {
+    $("addFee").disabled = false;
+  }
+};
+
+$("addExpense").onclick = async () => {
+  const desc = val("eDesc"), cat = val("eCat"), amount = Number(val("eAmount")), mode = val("eMode");
+  const accountId = mode === "Bank/Online" ? val("eAccount") : "";
+  const date = val("eDate") || todayStr(), ref = val("eRef");
+
+  if (!desc || !Number.isFinite(amount) || amount <= 0) return msg("expenseMsg", "विवरण और सही राशि (1 या अधिक) भरें।", "err");
+  if (mode === "Bank/Online" && (!accountId || !data.accounts[accountId])) return msg("expenseMsg", "सही बैंक खाता चुनें।", "err");
+  if (!isValidDate(date)) return msg("expenseMsg", "सही तारीख (YYYY-MM-DD) चुनें।", "err");
+
+  $("addExpense").disabled = true;
+  msg("expenseMsg", "खर्च सेव हो रहा है…");
+  try {
+    const id = db.ref("companyData/expenses").push().key;
+    await db.ref("companyData/expenses/" + id).set({
+      desc, cat, amount, mode, accountId, date, ref,
+      createdAt: new Date().toISOString(),
+      createdBy: currentUser.uid
+    });
+    ["eDesc", "eCat", "eAmount", "eRef"].forEach(x => $(x).value = "");
+    msg("expenseMsg", "खर्च सफलतापूर्वक सेव हो गया।", "ok");
+  } catch (e) {
+    msg("expenseMsg", formatErr(e), "err");
+  } finally {
+    $("addExpense").disabled = false;
+  }
+};
+
+$("addAccount").onclick = async () => {
+  if (!isAdmin) return msg("accountMsg", "केवल Admin बैंक खाता जोड़ सकते हैं।", "err");
+  const name = val("aName"), openingRaw = val("aBalance"), opening = openingRaw === "" ? 0 : Number(openingRaw);
+  if (!name) return msg("accountMsg", "खाते का नाम भरें।", "err");
+  if (!Number.isFinite(opening) || opening < 0) return msg("accountMsg", "Opening Balance 0 या अधिक होना चाहिए।", "err");
+
+  $("addAccount").disabled = true;
+  msg("accountMsg", "खाता सेव हो रहा है…");
+  try {
+    const id = db.ref("companyData/accounts").push().key;
+    await db.ref("companyData/accounts/" + id).set({
+      name, opening,
+      createdAt: new Date().toISOString()
+    });
+    $("aName").value = "";
+    $("aBalance").value = "";
+    msg("accountMsg", "बैंक खाता जुड़ गया।", "ok");
+  } catch (e) {
+    msg("accountMsg", formatErr(e), "err");
+  } finally {
+    $("addAccount").disabled = false;
+  }
+};
+
+$("addStaff").onclick = async () => {
+  if (!isAdmin) return msg("staffMsg", "केवल Admin Staff अनुमति दे सकते हैं।", "err");
+  const uid = val("staffUid"), name = val("staffName"), emailLabel = val("staffEmailLabel");
+  if (!isValidKey(uid)) return msg("staffMsg", "सही Firebase User UID भरें (इसमें . # $ [ ] / नहीं हो सकते)।", "err");
+  if (uid === ADMIN_UID) return msg("staffMsg", "Admin UID को Staff के रूप में जोड़ने की आवश्यकता नहीं है।", "err");
+
+  $("addStaff").disabled = true;
+  msg("staffMsg", "अनुमति दी जा रही है…");
+  try {
+    const nowIso = new Date().toISOString();
+    await db.ref("companyData/staffAccess/" + uid).set(true);
+    const existingProf = (data.staffProfiles || {})[uid];
+    if (name || emailLabel || !existingProf) {
+      const profData = existingProf
+        ? { name: name || existingProf.name || "", email: emailLabel || existingProf.email || "", updatedAt: nowIso }
+        : { name, email: emailLabel, addedAt: nowIso };
+      await db.ref("companyData/staffProfiles/" + uid).update(profData);
+    }
+    ["staffUid", "staffName", "staffEmailLabel"].forEach(x => $(x).value = "");
+    msg("staffMsg", "Staff को तुरंत अनुमति दे दी गई।", "ok");
+  } catch (e) {
+    msg("staffMsg", formatErr(e), "err");
+  } finally {
+    $("addStaff").disabled = false;
+  }
+};
+
+function openModal(title, html, onSave) {
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = html;
+  msg("modalMsg", "");
+  modalSaveHandler = onSave;
+  $("modalSave").disabled = false;
+  $("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("modalBackdrop").classList.add("hidden");
+  $("modalBody").innerHTML = "";
+  modalSaveHandler = null;
+}
+
+$("modalCancel").onclick = closeModal;
+$("modalBackdrop").onclick = e => {
+  if (e.target === $("modalBackdrop")) closeModal();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("modalBackdrop").classList.contains("hidden")) closeModal();
+});
+
+$("modalSave").onclick = async () => {
+  if (!modalSaveHandler) return;
+  $("modalSave").disabled = true;
+  try {
+    const ok = await modalSaveHandler();
+    if (ok) closeModal();
+  } catch (e) {
+    msg("modalMsg", formatErr(e), "err");
+  } finally {
+    $("modalSave").disabled = false;
+  }
+};
+
+function openEditStudentModal(id) {
+  if (!isAdmin) return;
+  const s = data.students[id];
+  if (!s) return;
+  const paid = studentPaid(id);
+  const courses = ["BA", "BSc", "BCom", "D.El.Ed", "B.Ed"];
+  const courseList = courses.includes(s.course) ? courses : [...courses, s.course];
+  openModal("विद्यार्थी रिकॉर्ड Edit करें", `
+    <div class="grid">
+      <div><label>विद्यार्थी का नाम *</label><input id="msName" value="${esc(s.name)}"></div>
+      <div><label>पिता / अभिभावक</label><input id="msFather" value="${esc(s.father || "")}"></div>
+      <div><label>मोबाइल</label><input id="msMobile" inputmode="numeric" value="${esc(s.mobile || "")}"></div>
+      <div><label>Admission Number *</label><input id="msAdm" value="${esc(s.adm || "")}"></div>
+      <div><label>Course *</label><select id="msCourse">${courseList.map(c => `<option${c === s.course ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+      <div><label>वर्तमान वर्ष / सेमेस्टर</label><input id="msYear" value="${esc(s.year || "")}"></div>
+      <div><label>वार्षिक फीस (₹) *</label><input id="msFee" type="number" min="0" step="1" value="${esc(s.fee)}"></div>
+    </div>
+    <p class="muted" id="msFeePreview">अब तक जमा: ${money(paid)} | नया बकाया: ${money(Math.max(0, Number(s.fee || 0) - paid))}</p>
+  `, async () => {
+    const name = val("msName"), father = val("msFather"), mobile = val("msMobile"), adm = val("msAdm");
+    const course = val("msCourse"), year = val("msYear"), feeRaw = val("msFee"), fee = Number(feeRaw);
+    if (!name || !adm || feeRaw === "" || !Number.isFinite(fee) || fee < 0) {
+      msg("modalMsg", "नाम, Admission Number और सही वार्षिक फीस भरें।", "err");
+      return false;
+    }
+    msg("modalMsg", "अपडेट हो रहा है…");
+    await db.ref("companyData/students/" + id).update({
+      name, father, mobile, adm, course, year, fee,
+      updatedAt: new Date().toISOString(),
+      updatedBy: currentUser.uid
+    });
+    return true;
+  });
+  $("msFee").oninput = () => {
+    const nf = Number($("msFee").value || 0);
+    $("msFeePreview").textContent = `अब तक जमा: ${money(paid)} | नया बकाया: ${money(Math.max(0, nf - paid))}`;
+  };
+}
+
+function openEditFeeModal(id) {
+  if (!isAdmin) return;
+  const f = data.fees[id];
+  if (!f) return;
+  const students = list(data.students).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+  const accounts = list(data.accounts);
+  const studentOpts = students
+    .filter(s => !isArchived(s) || s.id === f.studentId)
+    .map(s => `<option value="${esc(s.id)}"${s.id === f.studentId ? " selected" : ""}>${esc(s.name)} (${esc(s.adm || s.course)})${isArchived(s) ? " [Archived]" : ""}</option>`)
+    .join("");
+  const accOpts = accounts
+    .map(a => `<option value="${esc(a.id)}"${a.id === f.accountId ? " selected" : ""}>${esc(a.name)}</option>`)
+    .join("");
+  const missingAccOpt = f.mode === "Bank/Online" && f.accountId && !data.accounts[f.accountId]
+    ? `<option value="${esc(f.accountId)}" selected>हटाया गया खाता</option>`
+    : "";
+
+  openModal(`फीस रसीद Edit करें (${f.receipt})`, `
+    <div class="grid">
+      <div><label>विद्यार्थी *</label><select id="mfStudent">${studentOpts}</select></div>
+      <div><label>राशि (₹) *</label><input id="mfAmount" type="number" min="1" step="1" value="${esc(f.amount)}"></div>
+      <div><label>भुगतान माध्यम</label><select id="mfMode"><option value="Cash"${f.mode === "Cash" ? " selected" : ""}>Cash</option><option value="Bank/Online"${f.mode === "Bank/Online" ? " selected" : ""}>Bank/Online</option></select></div>
+      <div><label>बैंक खाता</label><select id="mfAccount">${missingAccOpt}${accOpts}</select></div>
+      <div><label>तारीख *</label><input id="mfDate" type="date" value="${esc(f.date)}"></div>
+      <div><label>UTR / Reference</label><input id="mfRef" value="${esc(f.ref || "")}"></div>
+    </div>
+  `, async () => {
+    const studentId = val("mfStudent"), amount = Number(val("mfAmount")), mode = val("mfMode");
+    const accountId = mode === "Bank/Online" ? val("mfAccount") : "";
+    const date = val("mfDate"), ref = val("mfRef");
+    if (!studentId) { msg("modalMsg", "विद्यार्थी चुनें।", "err"); return false; }
+    if (!Number.isFinite(amount) || amount <= 0) { msg("modalMsg", "सही राशि भरें।", "err"); return false; }
+    const sameOldAcc = mode === f.mode && accountId === (f.accountId || "");
+    if (mode === "Bank/Online" && !sameOldAcc && (!accountId || !data.accounts[accountId])) {
+      msg("modalMsg", "सही बैंक खाता चुनें।", "err"); return false;
+    }
+    if (!isValidDate(date)) { msg("modalMsg", "सही तारीख भरें।", "err"); return false; }
+    msg("modalMsg", "अपडेट हो रहा है…");
+    await db.ref("companyData/fees/" + id).update({
+      studentId, amount, mode, accountId, date, ref,
+      updatedAt: new Date().toISOString(),
+      updatedBy: currentUser.uid
+    });
+    return true;
+  });
+  $("mfMode").onchange = () => toggleModeAccount("mfMode", "mfAccount");
+  toggleModeAccount("mfMode", "mfAccount");
+}
+
+function openEditExpenseModal(id) {
+  if (!isAdmin) return;
+  const e = data.expenses[id];
+  if (!e) return;
+  const accounts = list(data.accounts);
+  const accOpts = accounts
+    .map(a => `<option value="${esc(a.id)}"${a.id === e.accountId ? " selected" : ""}>${esc(a.name)}</option>`)
+    .join("");
+  const missingAccOpt = e.mode === "Bank/Online" && e.accountId && !data.accounts[e.accountId]
+    ? `<option value="${esc(e.accountId)}" selected>हटाया गया खाता</option>`
+    : "";
+
+  openModal("खर्च रिकॉर्ड Edit करें", `
+    <div class="grid">
+      <div><label>खर्च का विवरण *</label><input id="meDesc" value="${esc(e.desc)}"></div>
+      <div><label>Category</label><input id="meCat" value="${esc(e.cat || "")}"></div>
+      <div><label>राशि (₹) *</label><input id="meAmount" type="number" min="1" step="1" value="${esc(e.amount)}"></div>
+      <div><label>भुगतान माध्यम</label><select id="meMode"><option value="Cash"${e.mode === "Cash" ? " selected" : ""}>Cash</option><option value="Bank/Online"${e.mode === "Bank/Online" ? " selected" : ""}>Bank/Online</option></select></div>
+      <div><label>बैंक खाता</label><select id="meAccount">${missingAccOpt}${accOpts}</select></div>
+      <div><label>तारीख *</label><input id="meDate" type="date" value="${esc(e.date)}"></div>
+      <div><label>Voucher / Ref</label><input id="meRef" value="${esc(e.ref || "")}"></div>
+    </div>
+  `, async () => {
+    const desc = val("meDesc"), cat = val("meCat"), amount = Number(val("meAmount")), mode = val("meMode");
+    const accountId = mode === "Bank/Online" ? val("meAccount") : "";
+    const date = val("meDate"), ref = val("meRef");
+    if (!desc || !Number.isFinite(amount) || amount <= 0) {
+      msg("modalMsg", "विवरण और सही राशि भरें।", "err"); return false;
+    }
+    const sameOldAcc = mode === e.mode && accountId === (e.accountId || "");
+    if (mode === "Bank/Online" && !sameOldAcc && (!accountId || !data.accounts[accountId])) {
+      msg("modalMsg", "सही बैंक खाता चुनें।", "err"); return false;
+    }
+    if (!isValidDate(date)) { msg("modalMsg", "सही तारीख भरें।", "err"); return false; }
+    msg("modalMsg", "अपडेट हो रहा है…");
+    await db.ref("companyData/expenses/" + id).update({
+      desc, cat, amount, mode, accountId, date, ref,
+      updatedAt: new Date().toISOString(),
+      updatedBy: currentUser.uid
+    });
+    return true;
+  });
+  $("meMode").onchange = () => toggleModeAccount("meMode", "meAccount");
+  toggleModeAccount("meMode", "meAccount");
+}
+
+function openEditAccountModal(id) {
+  if (!isAdmin) return;
+  const a = data.accounts[id];
+  if (!a) return;
+  openModal("बैंक खाता Edit करें", `
+    <label>बैंक / खाता नाम *</label>
+    <input id="maName" value="${esc(a.name)}">
+    <label>Opening Balance (₹)</label>
+    <input id="maBalance" type="number" min="0" step="1" value="${esc(a.opening || 0)}">
+  `, async () => {
+    const name = val("maName"), opening = Number(val("maBalance") || 0);
+    if (!name || !Number.isFinite(opening) || opening < 0) {
+      msg("modalMsg", "सही खाते का नाम और Opening Balance (0 या अधिक) भरें।", "err"); return false;
+    }
+    msg("modalMsg", "अपडेट हो रहा है…");
+    await db.ref("companyData/accounts/" + id).update({
+      name, opening,
+      updatedAt: new Date().toISOString()
+    });
+    return true;
+  });
+}
+
+function printReceipt(id) {
+  const f = data.fees[id];
+  if (!f) return;
+  const s = data.students[f.studentId] || {};
+  const w = window.open("", "_blank");
+  if (!w) return alert("Popup ब्लॉक है। कृपया ब्राउज़र में Popup की अनुमति दें।");
+  const modeStr = accountLabel(f.mode, f.accountId);
+  w.document.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Fee Receipt - ${esc(f.receipt)}</title><style>body{font-family:Arial,sans-serif;padding:30px;max-width:720px;margin:auto}h2,h3{text-align:center;margin:4px 0}hr{margin:18px 0;border:0;border-top:1px solid #999}table{width:100%;border-collapse:collapse}td{padding:6px 4px;vertical-align:top}.amt{font-size:22px;font-weight:700;text-align:center;border:1px solid #333;padding:12px;margin:18px 0}.sign{margin-top:46px;display:flex;justify-content:space-between;font-size:14px}</style></head><body><h2>KG Institute of Education</h2><h3>Fee Receipt</h3><hr><table><tr><td><b>Receipt No:</b> ${esc(f.receipt)}</td><td style="text-align:right"><b>Date:</b> ${esc(f.date)}</td></tr><tr><td><b>Student:</b> ${esc(s.name || "—")}${isArchived(s) ? " (Archived)" : ""}</td><td style="text-align:right"><b>Admission No:</b> ${esc(s.adm || "—")}</td></tr><tr><td><b>Father/Guardian:</b> ${esc(s.father || "—")}</td><td style="text-align:right"><b>Course / Year:</b> ${esc(s.course || "—")} / ${esc(s.year || "—")}</td></tr><tr><td><b>Payment Mode:</b> ${esc(modeStr)}</td><td style="text-align:right"><b>Reference:</b> ${esc(f.ref || "-")}</td></tr></table><div class="amt">Amount Received: ${esc(money(f.amount))}</div><hr><div class="sign"><span>Date: ${esc(f.date)}</span><span>Authorized Signature</span></div><script>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+$("app").addEventListener("click", async ev => {
+  const btn = ev.target.closest("button[data-action]");
+  if (!btn) return;
+  const action = btn.dataset.action, id = btn.dataset.id;
+
+  try {
+    if (action === "print-fee") return printReceipt(id);
+
+    if (!isAdmin) return alert("यह कार्य केवल Admin कर सकते हैं।");
+
+    if (action === "edit-student") return openEditStudentModal(id);
+    if (action === "archive-student") {
+      const s = data.students[id];
+      if (!s) return;
+      if (!confirm(`"${s.name}" को Archive करें? Archive करने पर इनकी सभी फीस रसीदें और भुगतान इतिहास पूरी तरह सुरक्षित रहेंगे।`)) return;
+      const nowIso = new Date().toISOString();
+      await db.ref("companyData/students/" + id).update({
+        archived: true, archivedAt: nowIso, archivedBy: currentUser.uid,
+        updatedAt: nowIso, updatedBy: currentUser.uid
+      });
+    } else if (action === "restore-student") {
+      const s = data.students[id];
+      if (!s) return;
+      if (!confirm(`"${s.name}" को Restore करके वापस सक्रिय सूची में लाएँ?`)) return;
+      const nowIso = new Date().toISOString();
+      await db.ref("companyData/students/" + id).update({
+        archived: false, restoredAt: nowIso, restoredBy: currentUser.uid,
+        updatedAt: nowIso, updatedBy: currentUser.uid
+      });
+    } else if (action === "edit-fee") {
+      return openEditFeeModal(id);
+    } else if (action === "delete-fee") {
+      const f = data.fees[id];
+      if (!f) return;
+      if (!confirm(`रसीद ${f.receipt} (${money(f.amount)}) को स्थायी रूप से हटाएँ? इससे बकाया और कैश/बैंक बैलेंस बदल जाएगा।`)) return;
+      await db.ref("companyData/fees/" + id).remove();
+    } else if (action === "edit-expense") {
+      return openEditExpenseModal(id);
+    } else if (action === "delete-expense") {
+      const e = data.expenses[id];
+      if (!e) return;
+      if (!confirm(`खर्च "${e.desc}" (${money(e.amount)}) को स्थायी रूप से हटाएँ?`)) return;
+      await db.ref("companyData/expenses/" + id).remove();
+    } else if (action === "edit-account") {
+      return openEditAccountModal(id);
+    } else if (action === "delete-account") {
+      const a = data.accounts[id];
+      if (!a) return;
+      const feeCnt = list(data.fees).filter(f => f.mode === "Bank/Online" && f.accountId === id).length;
+      const expCnt = list(data.expenses).filter(e => e.mode === "Bank/Online" && e.accountId === id).length;
+      const warn = feeCnt + expCnt > 0
+        ? `\n\nनोट: इस खाते से ${feeCnt} फीस रसीदें और ${expCnt} खर्च जुड़े हैं। खाता हटाने पर वे रिकॉर्ड सुरक्षित रहेंगे, लेकिन वे 'हटाया गया खाता' दिखेंगे।`
+        : "";
+      if (!confirm(`बैंक खाता "${a.name}" को हटाएँ?${warn}`)) return;
+      await db.ref("companyData/accounts/" + id).remove();
+    } else if (action === "revoke-staff") {
+      if (!confirm(`Staff UID "${id}" की अनुमति वापस लें? वे तुरंत डेटा नहीं देख या जोड़ पाएँगे।`)) return;
+      await db.ref("companyData/staffAccess/" + id).set(false);
+    } else if (action === "grant-staff") {
+      await db.ref("companyData/staffAccess/" + id).set(true);
+    } else if (action === "delete-staff") {
+      if (!confirm(`Staff UID "${id}" को सूची से स्थायी हटाएँ?`)) return;
+      await db.ref("companyData/staffAccess/" + id).remove();
+      await db.ref("companyData/staffProfiles/" + id).remove();
+    }
+  } catch (e) {
+    alert(formatErr(e));
+  }
+});
+
+$("studentFilters").addEventListener("click", ev => {
+  const btn = ev.target.closest("button[data-filter]");
+  if (!btn) return;
+  studentFilter = btn.dataset.filter;
+  document.querySelectorAll("#studentFilters button").forEach(b => b.classList.toggle("active", b === btn));
+  renderStudents(list(data.students));
+});
+
+$("studentSearch").oninput = () => renderStudents(list(data.students));
+$("feeSearch").oninput = () => renderFees(list(data.fees));
+$("expenseSearch").oninput = () => renderExpenses(list(data.expenses));
+
+$("backupBtn").onclick = () => {
+  const exportObj = isAdmin
+    ? {
+        students: data.students,
+        fees: data.fees,
+        expenses: data.expenses,
+        accounts: data.accounts,
+        staffAccess: data.staffAccess,
+        staffProfiles: data.staffProfiles
+      }
+    : {
+        students: data.students,
+        fees: data.fees,
+        expenses: data.expenses,
+        accounts: data.accounts
+      };
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `KG-Institute-College-Mitra-Backup-${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+$("fDate").value = todayStr();
+$("eDate").value = todayStr();
+</script>
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("./sw.js")
@@ -143,4 +1291,5 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-</body></html>
+</body>
+</html>
